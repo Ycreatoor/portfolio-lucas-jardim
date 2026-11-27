@@ -3,53 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lucas De Camargo Jardim | Portfólio</title>
+  <title>Lucas Jardim | Analista de Sistemas & Engenharia de Dados</title>
 
-  <!-- Google Fonts: Syne (display) + DM Sans (corpo) -->
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <!-- Google Fonts: Syne (display) + DM Sans (corpo) + JetBrains Mono (tech) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
-    /* ============================================================
-       VARIÁVEIS DE TEMA – alteradas pelo JS ao trocar claro/escuro
-    ============================================================ */
     :root {
-      --bg:        #0d0f14;
-      --bg2:       #13161e;
-      --bg3:       #1a1e28;
+      --bg:        #0b0e14;
+      --bg2:       #11151f;
+      --bg3:       #181e2c;
       --accent:    #00e5a0;
-      --accent2:   #0077ff;
-      --text:      #e8eaf0;
-      --text-dim:  #7a7f90;
-      --border:    rgba(255,255,255,0.07);
-      --card:      rgba(255,255,255,0.04);
-      --shadow:    0 8px 32px rgba(0,0,0,0.45);
-      --radius:    12px;
+      --accent2:   #0088ff;
+      --text:      #eef0f6;
+      --text-dim:  #8a92a6;
+      --border:    rgba(255, 255, 255, 0.08);
+      --card:      rgba(255, 255, 255, 0.03);
+      --shadow:    0 10px 36px rgba(0, 0, 0, 0.45);
+      --radius:    14px;
     }
 
-    /* Tema claro */
     body.light {
-      --bg:       #f4f5f7;
-      --bg2:      #ffffff;
-      --bg3:      #e8eaf0;
-      --text:     #111318;
-      --text-dim: #555a6a;
-      --border:   rgba(0,0,0,0.08);
-      --card:     rgba(0,0,0,0.03);
-      --shadow:   0 8px 32px rgba(0,0,0,0.12);
+      --bg:        #f5f7fa;
+      --bg2:       #ffffff;
+      --bg3:       #e9edf5;
+      --text:      #11151f;
+      --text-dim:  #525b70;
+      --border:    rgba(0, 0, 0, 0.08);
+      --card:      rgba(0, 0, 0, 0.025);
+      --shadow:    0 10px 30px rgba(0, 0, 0, 0.08);
     }
 
-    /* ============================================================
-       RESET & BASE
-    ============================================================ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'DM Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
-      transition: background 0.4s, color 0.4s;
+      transition: background 0.35s, color 0.35s;
       line-height: 1.65;
     }
 
@@ -57,79 +49,97 @@
     a:hover { text-decoration: underline; }
 
     /* ============================================================
-       NAVBAR FIXA
+       NAVBAR
     ============================================================ */
     #navbar {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 1000;
-      background: rgba(13,15,20,0.85);
+      background: rgba(11, 14, 20, 0.86);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 2rem;
-      height: 62px;
-      transition: background 0.4s;
+      height: 66px;
+      transition: background 0.35s;
     }
 
-    body.light #navbar {
-      background: rgba(244,245,247,0.88);
-    }
+    body.light #navbar { background: rgba(245, 247, 250, 0.9); }
 
-    /* Logo / nome na navbar */
     #navbar .logo {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: var(--text);
       letter-spacing: -0.02em;
     }
-
     #navbar .logo span { color: var(--accent); }
 
-    /* Links de navegação (desktop) */
     #nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 1.8rem;
       list-style: none;
     }
 
     #nav-links a {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
       color: var(--text-dim);
       transition: color 0.2s;
-      letter-spacing: 0.03em;
     }
-
-    #nav-links a:hover,
-    #nav-links a.active {
+    #nav-links a:hover, #nav-links a.active {
       color: var(--accent);
       text-decoration: none;
     }
 
-    /* Botões da direita: tema + hamburger */
-    .nav-right { display: flex; align-items: center; gap: 0.75rem; }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
 
-    /* Botão claro/escuro */
+    /* Seletor de Idiomas */
+    .lang-switcher {
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+    }
+
     #theme-btn {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
       cursor: pointer;
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-family: 'DM Sans', sans-serif;
       font-weight: 500;
-      letter-spacing: 0.04em;
       transition: background 0.2s, color 0.2s;
     }
     #theme-btn:hover { background: var(--accent); color: #000; }
 
-    /* Hamburger (mobile) */
     #hamburger {
       display: none;
       flex-direction: column;
@@ -141,177 +151,207 @@
     }
     #hamburger span {
       display: block;
-      width: 24px; height: 2px;
+      width: 22px; height: 2px;
       background: var(--text);
       border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
     }
 
-    /* Menu mobile aberto */
     #nav-links.open {
       display: flex;
       flex-direction: column;
       position: absolute;
-      top: 62px; left: 0; right: 0;
+      top: 66px; left: 0; right: 0;
       background: var(--bg2);
       border-bottom: 1px solid var(--border);
       padding: 1.5rem 2rem;
-      gap: 1.2rem;
+      gap: 1.1rem;
     }
 
     /* ============================================================
-       LAYOUT GERAL DAS SEÇÕES
+       SEÇÕES GERAIS
     ============================================================ */
     section {
-      min-height: 100vh;
-      padding: 100px 2rem 60px;
-      max-width: 960px;
+      padding: 100px 2rem 70px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
-    /* Título de seção */
+    .section-wrap-alt {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
     .section-label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
       color: var(--accent);
       text-transform: uppercase;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     h2.section-title {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(1.9rem, 4.5vw, 2.7rem);
       font-weight: 800;
       line-height: 1.1;
-      margin-bottom: 2.5rem;
+      margin-bottom: 1rem;
     }
 
-    /* Linha divisória decorativa */
     .divider {
       width: 48px; height: 3px;
-      background: var(--accent);
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
       border-radius: 2px;
       margin-bottom: 2.5rem;
     }
 
-    /* Card genérico */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .card:hover { transform: translateY(-3px); border-color: var(--accent2); }
-
     /* ============================================================
-       SEÇÃO 1 — HERO / SOBRE MIM
+       HERO / SOBRE
     ============================================================ */
     #sobre {
+      min-height: 92vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding-top: 130px;
+      padding-top: 120px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr;
+      gap: 3rem;
+      align-items: center;
     }
 
     .hero-tag {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(0,229,160,0.1);
-      border: 1px solid rgba(0,229,160,0.25);
+      background: rgba(0, 229, 160, 0.1);
+      border: 1px solid rgba(0, 229, 160, 0.25);
       color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.4rem;
     }
-
     .hero-tag::before {
       content: '';
-      width: 6px; height: 6px;
+      width: 7px; height: 7px;
       border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
     }
 
     #sobre h1 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
       font-weight: 800;
-      line-height: 1.05;
+      line-height: 1.06;
       letter-spacing: -0.03em;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
+    #sobre h1 .highlight { color: var(--accent); }
 
-    #sobre h1 .highlight {
-      color: var(--accent);
+    .hero-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      color: var(--accent2);
+      margin-bottom: 1.1rem;
+      font-weight: 500;
     }
 
     #sobre .subtitle {
-      font-size: 1.1rem;
+      font-size: 1.03rem;
       color: var(--text-dim);
-      max-width: 560px;
-      margin-bottom: 2rem;
+      max-width: 580px;
+      margin-bottom: 1.8rem;
     }
 
-    /* Grid de chips de habilidades */
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-ring {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 14px 40px rgba(0, 229, 160, 0.18);
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: var(--bg2);
+    }
+
     .skills-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 2.5rem;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
     }
 
     .chip {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 4px 14px;
-      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 5px 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--text-dim);
-      transition: color 0.2s, border-color 0.2s;
+      color: var(--text);
+      transition: border-color 0.2s, color 0.2s;
     }
-    .chip:hover { color: var(--accent); border-color: var(--accent); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Botões hero */
-    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-btns {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
 
     .btn {
-      display: inline-block;
-      padding: 10px 26px;
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 11px 22px;
+      border-radius: 10px;
       font-size: 0.88rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.2s;
       border: none;
     }
     .btn:active { transform: scale(0.97); }
+    .btn:hover { text-decoration: none; }
 
     .btn-primary {
       background: var(--accent);
       color: #000;
     }
-    .btn-primary:hover { box-shadow: 0 0 20px rgba(0,229,160,0.45); text-decoration: none; }
+    .btn-primary:hover { box-shadow: 0 0 22px rgba(0, 229, 160, 0.4); }
 
     .btn-secondary {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Info cards (localização, cargo) */
     .info-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1rem;
-      flex-wrap: wrap;
       margin-top: 3rem;
     }
 
@@ -320,699 +360,594 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1rem 1.25rem;
-      min-width: 160px;
     }
     .info-card .ic-label {
-      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
       color: var(--text-dim);
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       margin-bottom: 0.25rem;
     }
     .info-card .ic-value {
       font-size: 0.92rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text);
     }
 
-    /* Hobbies */
-    .hobbies-list {
-      margin-top: 2.5rem;
-    }
-    .hobbies-list p {
-      color: var(--text-dim);
-      margin-bottom: 1rem;
-    }
-    .hobbies-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.75rem;
-    }
-    .hobby-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-dim);
-    }
-    .hobby-card .hobby-icon { font-size: 1.6rem; display: block; margin-bottom: 0.4rem; }
-
     /* ============================================================
-       SEÇÃO 2 — FORMAÇÃO
+       TIMELINE (EXPERIÊNCIA & FORMAÇÃO)
     ============================================================ */
-    #formacao { background: var(--bg2); }
-
-    /* Timeline */
     .timeline { position: relative; padding-left: 28px; }
-
     .timeline::before {
       content: '';
       position: absolute;
-      left: 7px; top: 6px; bottom: 6px;
+      left: 7px; top: 8px; bottom: 8px;
       width: 2px;
       background: var(--border);
     }
 
     .tl-item {
       position: relative;
-      margin-bottom: 2rem;
-    }
-
-    .tl-item::before {
-      content: '';
-      position: absolute;
-      left: -24px; top: 6px;
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg2);
-    }
-
-    .tl-item .tl-year {
-      font-size: 0.72rem;
-      color: var(--accent);
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 0.2rem;
-    }
-
-    .tl-item h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-    }
-
-    .tl-item .tl-sub {
-      font-size: 0.88rem;
-      color: var(--text-dim);
-    }
-
-    /* Grid de idiomas e cursos */
-    .lang-grid, .cert-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .lang-card {
+      margin-bottom: 2.2rem;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.1rem 1.25rem;
+      padding: 1.4rem 1.5rem;
     }
-    .lang-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .lang-card .level {
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -26px; top: 22px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg2);
     }
 
-    /* Barra de nível de idioma */
-    .lang-bar {
-      margin-top: 0.6rem;
-      height: 4px;
-      border-radius: 2px;
-      background: var(--border);
-      overflow: hidden;
+    .tl-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
     }
-    .lang-bar-fill {
-      height: 100%;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    .tl-item h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
     }
+    .tl-company {
+      font-size: 0.88rem;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+    .tl-item ul {
+      padding-left: 1.2rem;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+    .tl-item li { margin-bottom: 0.35rem; }
 
     /* ============================================================
-       SEÇÃO 3 — PORTFÓLIO
+       PROJETOS
     ============================================================ */
-    #portfolio { background: var(--bg); }
-
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.4rem;
     }
 
     .proj-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      overflow: hidden;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     .proj-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       border-color: var(--accent);
-      box-shadow: 0 12px 40px rgba(0,229,160,0.12);
+      box-shadow: var(--shadow);
     }
 
-    .proj-thumb {
-      height: 140px;
+    .proj-header {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      background: linear-gradient(135deg, var(--bg3), var(--bg2));
-      border-bottom: 1px solid var(--border);
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .proj-icon { font-size: 1.8rem; }
+    .proj-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 136, 255, 0.12);
+      color: var(--accent2);
+      border: 1px solid rgba(0, 136, 255, 0.25);
+    }
+    .proj-badge.stealth {
+      background: rgba(0, 229, 160, 0.12);
+      color: var(--accent);
+      border-color: rgba(0, 229, 160, 0.25);
     }
 
-    .proj-body { padding: 1.2rem; }
-    .proj-body h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
-    .proj-body p  { font-size: 0.84rem; color: var(--text-dim); margin-bottom: 1rem; }
+    .proj-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .proj-card p {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      margin-bottom: 1.2rem;
+    }
 
-    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
     .proj-tag {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
-      padding: 2px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--accent2);
-      color: var(--accent2);
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg3);
+      color: var(--text-dim);
     }
 
     .proj-link {
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: 0.84rem;
+      font-weight: 600;
       color: var(--accent);
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.35rem;
     }
-    .proj-link::after { content: '→'; }
 
     /* ============================================================
-       SEÇÃO 4 — CONTATO
+       IDIOMAS & FORMAÇÃO
     ============================================================ */
-    #contato { background: var(--bg2); }
-
-    .contact-wrap {
+    .edu-grid {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 2.5rem;
-      align-items: start;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
     }
 
-    .contact-info h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-    .contact-info p { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 1.5rem; }
-
-    .contact-links { display: flex; flex-direction: column; gap: 0.7rem; }
-    .contact-link-item {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      font-size: 0.88rem;
-      color: var(--text-dim);
-    }
-    .contact-link-item .cl-icon {
-      width: 34px; height: 34px;
+    .edu-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-    }
-
-    /* Formulário */
-    #contact-form { display: flex; flex-direction: column; gap: 1rem; }
-
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-
-    .form-group label {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-dim);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem;
-      transition: border-color 0.2s;
-      outline: none;
-      resize: vertical;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
-    }
-
-    /* Mensagem de erro de validação */
-    .error-msg {
-      font-size: 0.78rem;
-      color: #ff5e5e;
-      display: none;
-    }
-    .error-msg.show { display: block; }
-
-    /* Modal de confirmação */
-    #modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      z-index: 9999;
-      align-items: center;
-      justify-content: center;
-    }
-    #modal-overlay.show { display: flex; }
-
-    #modal-box {
-      background: var(--bg2);
-      border: 1px solid var(--accent);
       border-radius: var(--radius);
-      padding: 2.5rem 2rem;
-      max-width: 380px;
-      width: 90%;
-      text-align: center;
-      animation: popIn 0.25s ease;
+      padding: 1.4rem;
     }
-    @keyframes popIn {
-      from { transform: scale(0.88); opacity: 0; }
-      to   { transform: scale(1);    opacity: 1; }
+    .edu-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      margin: 0.35rem 0;
+    }
+    .edu-card p {
+      font-size: 0.86rem;
+      color: var(--text-dim);
     }
 
-    #modal-box .modal-icon { font-size: 2.8rem; margin-bottom: 0.75rem; }
-    #modal-box h3 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.5rem; }
-    #modal-box p  { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 1.5rem; }
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .lang-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+    .lang-card h4 { font-size: 0.96rem; margin-bottom: 0.25rem; }
+    .lang-card .level {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+    .lang-bar {
+      margin-top: 0.7rem;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .lang-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
 
     /* ============================================================
-       FOOTER
+       CONTATO DIRETO
     ============================================================ */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .contact-box h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .contact-box p {
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #000;
+    }
+    .btn-whatsapp:hover { box-shadow: 0 0 20px rgba(37, 211, 102, 0.4); }
+
+    .btn-linkedin {
+      background: #0A66C2;
+      color: #fff;
+    }
+    .btn-linkedin:hover { box-shadow: 0 0 20px rgba(10, 102, 194, 0.4); }
+
     footer {
       text-align: center;
-      padding: 2.5rem 1rem;
+      padding: 2.2rem 1rem;
       border-top: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-dim);
     }
     footer span { color: var(--accent); }
 
     /* ============================================================
-       RESPONSIVIDADE MOBILE
+       RESPONSIVO
     ============================================================ */
-    @media (max-width: 700px) {
-      /* Navbar: esconde links e mostra hamburger */
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .avatar-wrap {
+        order: -1;
+        justify-content: flex-start;
+      }
+      .avatar-ring { width: 150px; height: 150px; }
+    }
+
+    @media (max-width: 720px) {
       #nav-links { display: none; }
       #hamburger { display: flex; }
-
-      /* Hero */
-      #sobre h1 { font-size: 2.4rem; }
-
-      /* Contato em coluna */
-      .contact-wrap { grid-template-columns: 1fr; }
-
-      /* Seções com menos padding lateral */
-      section { padding-left: 1.25rem; padding-right: 1.25rem; }
+      #navbar { padding: 0 1.2rem; }
+      section { padding: 90px 1.25rem 60px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ============================================================
-       NAVBAR
-  ============================================================ -->
-  <nav id="navbar" role="navigation" aria-label="Menu principal">
-    <!-- Logo com nome abreviado -->
+  <!-- NAVBAR -->
+  <nav id="navbar" aria-label="Menu principal">
     <div class="logo">Lucas<span>.</span>dev</div>
 
-    <!-- Links de navegação por âncora -->
     <ul id="nav-links">
-      <li><a href="#sobre"    class="nav-link active">Sobre mim</a></li>
-      <li><a href="#formacao" class="nav-link">Formação</a></li>
-      <li><a href="#portfolio" class="nav-link">Portfólio</a></li>
-      <li><a href="#contato"  class="nav-link">Contato</a></li>
+      <li><a href="#sobre" class="nav-link active" data-i18n="nav_about">Sobre</a></li>
+      <li><a href="#experiencia" class="nav-link" data-i18n="nav_exp">Experiência</a></li>
+      <li><a href="#projetos" class="nav-link" data-i18n="nav_proj">Projetos</a></li>
+      <li><a href="#formacao" class="nav-link" data-i18n="nav_edu">Formação</a></li>
+      <li><a href="#contato" class="nav-link" data-i18n="nav_contact">Contato</a></li>
     </ul>
 
     <div class="nav-right">
-      <!-- Botão de alternância de tema claro/escuro -->
-      <button id="theme-btn" aria-label="Alternar tema">☀ Claro</button>
-
-      <!-- Botão hamburger para dispositivos móveis -->
+      <div class="lang-switcher" role="group" aria-label="Selecionar idioma">
+        <button class="lang-btn active" data-lang="pt">PT</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+      <button id="theme-btn" aria-label="Alternar tema">☀</button>
       <button id="hamburger" aria-label="Abrir menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- ============================================================
-       SEÇÃO 1 — SOBRE MIM
-  ============================================================ -->
-  <section id="sobre" aria-label="Sobre mim">
-    <!-- Tag de status -->
-    <div class="hero-tag">Disponível para novas oportunidades</div>
+  <!-- SEÇÃO 1: SOBRE -->
+  <section id="sobre">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag" data-i18n="hero_status">Aberto a conexões e projetos</div>
+        <h1>Lucas <span class="highlight">Jardim</span></h1>
+        <div class="hero-role" data-i18n="hero_role">
+          Analista de Sistemas | Back-end, APIs &amp; Engenharia de Dados
+        </div>
+        <p class="subtitle" data-i18n="hero_sub">
+          Formado em Engenharia de Software e Pós-graduado em Arquitetura em Nuvem. Atuo na construção, teste e sustentação de APIs, produtos digitais e arquiteturas de dados escaláveis.
+        </p>
 
-    <!-- Título principal -->
-    <h1>Lucas<br><span class="highlight">De Camargo</span><br>Jardim</h1>
+        <div class="skills-chips">
+          <span class="chip">Python</span>
+          <span class="chip">Java / Spring Boot</span>
+          <span class="chip">C#</span>
+          <span class="chip">REST APIs</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">MongoDB</span>
+          <span class="chip">Oracle</span>
+          <span class="chip">Google Cloud</span>
+          <span class="chip">Firebase</span>
+          <span class="chip">Azure</span>
+        </div>
 
-    <!-- Subtítulo / apresentação -->
-    <p class="subtitle">
-      Analista de Suporte N2 &amp; Estudante de Engenharia de Software.
-      Apaixonado por tecnologia, banco de dados e desenvolvimento web.
-    </p>
+        <div class="hero-btns">
+          <a href="#contato" class="btn btn-primary" data-i18n="btn_contact">Fale comigo</a>
+          <!-- Coloque seu PDF na mesma pasta com o nome cv-lucas-jardim.pdf -->
+          <a href="./cv-lucas-jardim.pdf" download class="btn btn-secondary" data-i18n="btn_cv">📄 Baixar CV (PDF)</a>
+          <a href="https://github.com/Ycreatoor" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+        </div>
+      </div>
 
-    <!-- Chips de principais habilidades -->
-    <div class="skills-chips" aria-label="Principais habilidades">
-      <span class="chip">HTML5</span>
-      <span class="chip">CSS3</span>
-      <span class="chip">JavaScript</span>
-      <span class="chip">SQL / NoSQL</span>
-      <span class="chip">Suporte N2</span>
-      <span class="chip">Servidores</span>
-      <span class="chip">Teknisa → Protheus</span>
-      <span class="chip">SEFAZ</span>
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          <!-- Puxa automaticamente sua foto do GitHub. Se preferir, troque por "./foto.jpg" -->
+          <img src="https://github.com/Ycreatoor.png" alt="Foto de perfil de Lucas Jardim" />
+        </div>
+      </div>
     </div>
 
-    <!-- CTAs -->
-    <div class="hero-btns">
-      <a href="#contato" class="btn btn-primary">Entre em contato</a>
-      <a href="#portfolio" class="btn btn-secondary">Ver portfólio</a>
-    </div>
-
-    <!-- Cards de informação rápida -->
     <div class="info-row">
       <div class="info-card">
-        <div class="ic-label">Localização</div>
-        <div class="ic-value">São José Dos Pinhais, PR</div>
+        <div class="ic-label" data-i18n="info_loc_label">Localização</div>
+        <div class="ic-value" data-i18n="info_loc_val">Curitiba, PR · Remoto Global 🌍</div>
       </div>
       <div class="info-card">
-        <div class="ic-label">Cargo atual</div>
-        <div class="ic-value">Analista Sistemas N2</div>
+        <div class="ic-label" data-i18n="info_role_label">Atuação Atual</div>
+        <div class="ic-value" data-i18n="info_role_val">Analista de Sistemas · Grupo Madero</div>
       </div>
       <div class="info-card">
-        <div class="ic-label">Curso</div>
-        <div class="ic-value">Eng. de Software</div>
-      </div>
-    </div>
-
-    <!-- Hobbies -->
-    <div class="hobbies-list">
-      <p>Interesses &amp; Hobbies</p>
-      <div class="hobbies-grid">
-        <div class="hobby-card"><span class="hobby-icon">💻</span>Programação</div>
-        <div class="hobby-card"><span class="hobby-icon">🎮</span>Games</div>
-        <div class="hobby-card"><span class="hobby-icon">📚</span>Tecnologia</div>
-        <div class="hobby-card"><span class="hobby-icon">🗄️</span>Banco de Dados</div>
+        <div class="ic-label" data-i18n="info_edu_label">Especialidade</div>
+        <div class="ic-value" data-i18n="info_edu_val">Eng. de Software &amp; Cloud</div>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       SEÇÃO 2 — FORMAÇÃO
-  ============================================================ -->
-  <section id="formacao" aria-label="Formação">
-    <div class="section-label">Educação &amp; Qualificação</div>
-    <h2 class="section-title">Formação</h2>
-    <div class="divider"></div>
+  <!-- SEÇÃO 2: EXPERIÊNCIA -->
+  <div class="section-wrap-alt">
+    <section id="experiencia">
+      <div class="section-label" data-i18n="exp_label">Trajetória Profissional</div>
+      <h2 class="section-title" data-i18n="exp_title">Experiência</h2>
+      <div class="divider"></div>
 
-    <!-- Timeline de formação -->
-    <div class="timeline" aria-label="Histórico de formação">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year" data-i18n="exp1_date">2026 – Atual</div>
+          <h3 data-i18n="exp1_role">Analista de Sistemas | Produtos Digitais</h3>
+          <div class="tl-company">Grupo Madero</div>
+          <ul>
+            <li data-i18n="exp1_b1">Testes, validação técnica e ajustes em APIs REST e microsserviços de produtos digitais.</li>
+            <li data-i18n="exp1_b2">Manutenção, auditoria de dados e otimização de consultas em bancos relacionais (PostgreSQL) e não relacionais (MongoDB).</li>
+            <li data-i18n="exp1_b3">Garantia de qualidade, homologação de novas entregas e sustentação de fluxos críticos de negócio (incluindo programas de fidelidade/cashback e integrações).</li>
+          </ul>
+        </div>
 
-      <div class="tl-item">
-        <div class="tl-year">2021 – Cursando</div>
-        <h3>Bacharelado em Engenharia de Software</h3>
-        <p class="tl-sub">Faculdade UNINTER ·</p>
+        <div class="tl-item">
+          <div class="tl-year" data-i18n="exp2_date">2021 – 2026</div>
+          <h3 data-i18n="exp2_role">Analista de Suporte de TI Pleno / N2</h3>
+          <div class="tl-company" data-i18n="exp2_comp">Sistemas Corporativos, ERPs &amp; Infraestrutura</div>
+          <ul>
+            <li data-i18n="exp2_b1">Sustentação e integração de dados de vendas entre plataformas corporativas (Teknisa → ERP Protheus) com foco em integridade transacional.</li>
+            <li data-i18n="exp2_b2">Validação de dados e monitoramento de transmissão fiscal (NF-e / NFC-e) junto às SEFAZs estaduais.</li>
+            <li data-i18n="exp2_b3">Deploy, administração de servidores físicos/virtuais e gestão de bancos de dados em produção.</li>
+          </ul>
+        </div>
       </div>
+    </section>
+  </div>
 
-      <div class="tl-item">
-        <div class="tl-year">2012 – Concluído</div>
-        <h3>Técnico em Informática</h3>
-        <p class="tl-sub">Formação técnica com foco em hardware, redes e programação</p>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-year">2014 – Concluído</div>
-        <h3>Ensino Médio Completo</h3>
-        <p class="tl-sub">Instituto Federal · Curitiba, PR</p>
-      </div>
-
-    </div>
-
-    <!-- Idiomas -->
-    <h3 style="font-family:'Syne',sans-serif;margin:2.5rem 0 1rem;font-size:1.15rem;">Idiomas</h3>
-    <div class="lang-grid">
-
-      <div class="lang-card">
-        <h4>Português</h4>
-        <div class="level">Nativo</div>
-        <div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div>
-      </div>
-
-      <div class="lang-card">
-        <h4>Inglês</h4>
-        <div class="level">Intermediário (leitura técnica)</div>
-        <div class="lang-bar"><div class="lang-bar-fill" style="width:60%"></div></div>
-      </div>
-
-    </div>
-
-    <!-- Cursos e Certificações -->
-    <h3 style="font-family:'Syne',sans-serif;margin:2.5rem 0 1rem;font-size:1.15rem;">Cursos Complementares</h3>
-    <div class="cert-grid">
-
-      <div class="card">
-        <h4 style="font-size:0.95rem;margin-bottom:0.3rem;">Banco de Dados Relacional</h4>
-        <p style="font-size:0.82rem;color:var(--text-dim);">SQL, modelagem, normalização e otimização de queries</p>
-      </div>
-
-      <div class="card">
-        <h4 style="font-size:0.95rem;margin-bottom:0.3rem;">Banco de Dados Não Relacional</h4>
-        <p style="font-size:0.82rem;color:var(--text-dim);">MongoDB, Redis — requisições e gestão de coleções</p>
-      </div>
-
-      <div class="card">
-        <h4 style="font-size:0.95rem;margin-bottom:0.3rem;">Administração de Servidores</h4>
-        <p style="font-size:0.82rem;color:var(--text-dim);">Servidores físicos e virtuais, deploy de projetos, atualização</p>
-      </div>
-
-      <div class="card">
-        <h4 style="font-size:0.95rem;margin-bottom:0.3rem;">Desenvolvimento Web</h4>
-        <p style="font-size:0.82rem;color:var(--text-dim);">HTML5, CSS3, JavaScript, Java, C# — front-end, Back-end, com e sem Frameworks</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============================================================
-       SEÇÃO 3 — PORTFÓLIO
-  ============================================================ -->
-  <section id="portfolio" aria-label="Portfólio">
-    <div class="section-label">Trabalhos &amp; Projetos</div>
-    <h2 class="section-title">Portfólio</h2>
+  <!-- SEÇÃO 3: PROJETOS -->
+  <section id="projetos">
+    <div class="section-label" data-i18n="proj_label">Arquitetura &amp; Código</div>
+    <h2 class="section-title" data-i18n="proj_title">Projetos em Destaque</h2>
     <div class="divider"></div>
 
     <div class="portfolio-grid">
-
-      <!-- Projeto 1 -->
+      <!-- Projeto 1: Hermes (Stealth / Protegido) -->
       <div class="proj-card">
-        <div class="proj-thumb">🗄️</div>
-        <div class="proj-body">
-          <h3>Integração Teknisa → Protheus</h3>
-          <p>Integração de dados de vendas entre o sistema Teknisa e o ERP Protheus, garantindo consistência e rastreabilidade das transações.</p>
-          <div class="proj-tags">
-            <span class="proj-tag">SQL</span>
-            <span class="proj-tag">Protheus</span>
-            <span class="proj-tag">Teknisa</span>
+        <div>
+          <div class="proj-header">
+            <span class="proj-icon">⚡</span>
+            <span class="proj-badge stealth" data-i18n="p1_badge">Em Desenvolvimento · Stealth</span>
           </div>
-          <a href="#portfolio" class="proj-link">Ver detalhes</a>
+          <h3>Hermes Ecosystem</h3>
+          <p data-i18n="p1_desc">
+            Plataforma SaaS proprietária voltada para saúde e performance, estruturada com arquitetura em nuvem, banco NoSQL em tempo real, controle de acesso por perfis e recursos de IA generativa. Detalhes mantidos sob sigilo até o registro e lançamento oficial.
+          </p>
+        </div>
+        <div>
+          <div class="proj-tags">
+            <span class="proj-tag">Google Cloud</span>
+            <span class="proj-tag">Firebase</span>
+            <span class="proj-tag">Gemini AI</span>
+            <span class="proj-tag">TypeScript</span>
+          </div>
+          <span class="proj-link" style="color: var(--text-dim); cursor: default;" data-i18n="p1_link">🔒 Repositório Privado</span>
         </div>
       </div>
 
-      <!-- Projeto 2 -->
+      <!-- Projeto 2: Baozistore API -->
       <div class="proj-card">
-        <div class="proj-thumb">📡</div>
-        <div class="proj-body">
-          <h3>Transmissão de Notas ao SEFAZ</h3>
-          <p>Manutenção e validação de dados para transmissão de notas fiscais eletrônicas às SEFAZs de todos os estados brasileiros.</p>
-          <div class="proj-tags">
-            <span class="proj-tag">NF-e</span>
-            <span class="proj-tag">NFC-e</span>
-            <span class="proj-tag">SQL</span>
-            <span class="proj-tag">SEFAZ</span>
+        <div>
+          <div class="proj-header">
+            <span class="proj-icon">🧩</span>
+            <span class="proj-badge">Open Source</span>
           </div>
-          <a href="#portfolio" class="proj-link">Ver detalhes</a>
+          <h3>Baozistore API</h3>
+          <p data-i18n="p2_desc">
+            API RESTful desenvolvida em Java com Spring Boot para gerenciamento completo de clientes, produtos e pedidos, com arquitetura em camadas, persistência de dados e coleção de testes automatizados via Postman.
+          </p>
         </div>
-      </div>
-
-      <!-- Projeto 3 -->
-      <div class="proj-card">
-        <div class="proj-thumb">🖥️</div>
-        <div class="proj-body">
-          <h3>Deploy em Servidor de Aplicação</h3>
-          <p>Preparação e instalação de ambientes de produção em servidores físicos e virtuais, incluindo configuração de banco de dados e testes.</p>
+        <div>
           <div class="proj-tags">
-            <span class="proj-tag">Linux</span>
-            <span class="proj-tag">Windows Server</span>
-            <span class="proj-tag">VM</span>
-            <span class="proj-tag">MySQL</span>
-          </div>
-          <a href="#portfolio" class="proj-link">Ver detalhes</a>
-        </div>
-      </div>
-
-      <!-- Projeto 4 — este portfólio -->
-      <div class="proj-card">
-        <div class="proj-thumb">🌐</div>
-        <div class="proj-body">
-          <h3>Portfólio Pessoal (este site)</h3>
-          <p>Desenvolvimento de portfólio online com HTML5, CSS3 puro e JavaScript — Single Page com navegação por âncoras, tema claro/escuro e validação de formulário.</p>
-          <div class="proj-tags">
-            <span class="proj-tag">HTML5</span>
-            <span class="proj-tag">CSS3</span>
-            <span class="proj-tag">JavaScript</span>
             <span class="proj-tag">Java</span>
-            <span class="proj-tag">MySQL</span>
+            <span class="proj-tag">Spring Boot</span>
+            <span class="proj-tag">REST API</span>
+            <span class="proj-tag">Postman</span>
           </div>
-          <a href="https://github.com/Ycreatoor" target="_blank" rel="noopener" class="proj-link">GitHub</a>
+          <a href="https://github.com/Ycreatoor/baozistore-api" target="_blank" rel="noopener" class="proj-link" data-i18n="p2_link">Ver no GitHub →</a>
         </div>
       </div>
 
+      <!-- Projeto 3: Integrações e Dados -->
+      <div class="proj-card">
+        <div>
+          <div class="proj-header">
+            <span class="proj-icon">🗄️</span>
+            <span class="proj-badge" data-i18n="p3_badge">Corporativo</span>
+          </div>
+          <h3 data-i18n="p3_title">Auditoria &amp; Integração de Dados</h3>
+          <p data-i18n="p3_desc">
+            Rotinas de validação, conciliação e saneamento de dados entre bancos SQL/NoSQL e APIs corporativas, garantindo rastreabilidade e alta disponibilidade em operações de grande volume.
+          </p>
+        </div>
+        <div>
+          <div class="proj-tags">
+            <span class="proj-tag">PostgreSQL</span>
+            <span class="proj-tag">MongoDB</span>
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">APIs</span>
+          </div>
+          <a href="#contato" class="proj-link" data-i18n="p3_link">Solicitar detalhes →</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ============================================================
-       SEÇÃO 4 — CONTATO
-  ============================================================ -->
-  <section id="contato" aria-label="Contato">
-    <div class="section-label">Fale comigo</div>
-    <h2 class="section-title">Contato</h2>
-    <div class="divider"></div>
+  <!-- SEÇÃO 4: FORMAÇÃO & IDIOMAS -->
+  <div class="section-wrap-alt">
+    <section id="formacao">
+      <div class="section-label" data-i18n="edu_label">Qualificação Acadêmica</div>
+      <h2 class="section-title" data-i18n="edu_title">Formação &amp; Idiomas</h2>
+      <div class="divider"></div>
 
-    <div class="contact-wrap">
-      <div class="contact-info">
-        <h3>Vamos conversar!</h3>
-        <p>Sinta-se à vontade para entrar em contato para oportunidades, parcerias ou apenas para trocar uma ideia sobre tecnologia.</p>
-        <div class="contact-links">
-          <div class="contact-link-item">
-            <div class="cl-icon">📧</div>
-          
-            lucascamargo72@gmail.com
-          </div>
-          <div class="contact-link-item">
-            <div class="cl-icon">📍</div>
-            Quatro Barras, Paraná — Brasil
-          </div>
-          <div class="contact-link-item">
-            <div class="cl-icon">💼</div>
-            <a href="https://www.linkedin.com/in/lucas-jardim-20413a125/?skipRedirect=true" target="_blank" rel="noopener">LinkedIn</a>
-          </div>
-          <div class="contact-link-item">
-            <div class="cl-icon">🐱</div>
-            <a href="https://github.com/Ycreatoor" target="_blank" rel="noopener">GitHub</a>
-          </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="tl-year" data-i18n="edu1_tag">Pós-Graduação</div>
+          <h3 data-i18n="edu1_title">Arquitetura em Nuvem (Cloud Architecture)</h3>
+          <p data-i18n="edu1_desc">Especialização focada em desenho de arquiteturas distribuídas, escalabilidade, segurança e governança em nuvem.</p>
+        </div>
+
+        <div class="edu-card">
+          <div class="tl-year" data-i18n="edu2_tag">Ensino Superior</div>
+          <h3 data-i18n="edu2_title">Bacharelado em Engenharia de Software</h3>
+          <p data-i18n="edu2_desc">Universidade UNINTER · Arquitetura de sistemas, engenharia de requisitos, bancos de dados e desenvolvimento back-end.</p>
+        </div>
+
+        <div class="edu-card">
+          <div class="tl-year" data-i18n="edu3_tag">Certificações · Em andamento</div>
+          <h3 data-i18n="edu3_title">Google Cloud Certifications</h3>
+          <p data-i18n="edu3_desc">Trilha de certificação oficial Google Cloud Platform voltada para infraestrutura, dados e serviços gerenciados.</p>
         </div>
       </div>
 
-      <!-- Formulário de contato com validação JavaScript -->
-      <form id="contact-form" novalidate aria-label="Formulário de contato">
-
-        <div class="form-group">
-          <label for="nome">Nome</label>
-          <input type="text" id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name" />
-          <span class="error-msg" id="err-nome">Por favor, informe seu nome.</span>
+      <h3 style="font-family:'Syne',sans-serif; margin-bottom: 1rem; font-size: 1.2rem;" data-i18n="lang_title">Idiomas</h3>
+      <div class="lang-grid">
+        <div class="lang-card">
+          <h4 data-i18n="l_pt">Português</h4>
+          <div class="level" data-i18n="l_pt_lvl">Nativo</div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width: 100%"></div></div>
         </div>
 
-        <div class="form-group">
-          <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" />
-          <span class="error-msg" id="err-email">Informe um e-mail válido (ex: usuario@dominio.com).</span>
+        <div class="lang-card">
+          <h4 data-i18n="l_en">Inglês</h4>
+          <div class="level" data-i18n="l_en_lvl">Fluência Técnica &amp; Conversação Técnica</div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width: 85%"></div></div>
         </div>
 
-        <div class="form-group">
-          <label for="mensagem">Mensagem</label>
-          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..."></textarea>
-          <span class="error-msg" id="err-mensagem">Por favor, escreva uma mensagem.</span>
+        <div class="lang-card">
+          <h4 data-i18n="l_zh">Mandarim (中文)</h4>
+          <div class="level" data-i18n="l_zh_lvl">Em aprendizado</div>
+          <div class="lang-bar"><div class="lang-bar-fill" style="width: 25%"></div></div>
         </div>
-
-        <!-- Botão de envio -->
-        <button type="submit" class="btn btn-primary" style="align-self:flex-start">Enviar mensagem</button>
-
-      </form>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer>
-    <p>Desenvolvido por <span>Lucas De Camargo Jardim</span> · HTML5, CSS3 &amp; JavaScript puro · <span>2025</span></p>
-  </footer>
-
-  <!-- ============================================================
-       MODAL DE CONFIRMAÇÃO DE ENVIO
-  ============================================================ -->
-  <div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Confirmação de envio">
-    <div id="modal-box">
-      <div class="modal-icon">✅</div>
-      <h3>Mensagem enviada!</h3>
-      <p>Obrigado pelo contato, Lucas responderá em breve.</p>
-      <!-- Botão fecha o modal -->
-      <button class="btn btn-primary" id="modal-close">Fechar</button>
-    </div>
+      </div>
+    </section>
   </div>
 
-  <!-- ============================================================
-       JAVASCRIPT
-  ============================================================ -->
-  <script>
-    /* -------------------------------------------------------
-       1. TEMA CLARO / ESCURO
-       Alterna a classe "light" no <body> e atualiza o texto
-       do botão conforme o tema ativo.
-    ------------------------------------------------------- */
-    const themeBtn  = document.getElementById('theme-btn');
-    const body      = document.body;
+  <!-- SEÇÃO 5: CONTATO -->
+  <section id="contato">
+    <div class="section-label" data-i18n="contact_label">Conexões</div>
+    <h2 class="section-title" data-i18n="contact_title">Contato</h2>
+    <div class="divider"></div>
 
-    // Verifica preferência salva no localStorage
+    <div class="contact-box">
+      <h3 data-i18n="contact_h3">Vamos construir algo juntos?</h3>
+      <p data-i18n="contact_p">
+        Disponível para projetos remotos no Brasil e no exterior, networking técnico e novas oportunidades em Engenharia de Dados, APIs e Cloud.
+      </p>
+      <div class="contact-actions">
+        <a href="https://wa.me/5541987839563" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          💬 WhatsApp
+        </a>
+        <a href="https://www.linkedin.com/in/lucas-jardim-20413a125/" target="_blank" rel="noopener" class="btn btn-linkedin">
+          💼 LinkedIn
+        </a>
+        <a href="mailto:lucascamargo72@gmail.com" class="btn btn-primary">
+          📧 lucascamargo72@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <span>Lucas Jardim</span> · Curitiba, PR (Remote Worldwide)</p>
+  </footer>
+
+  <!-- JAVASCRIPT: TEMA + MENU + INTERNACIONALIZAÇÃO (PT/EN/ZH) -->
+  <script>
+    /* 1. TEMA CLARO / ESCURO */
+    const themeBtn = document.getElementById('theme-btn');
+    const body = document.body;
+
     if (localStorage.getItem('theme') === 'light') {
       body.classList.add('light');
-      themeBtn.textContent = '🌙 Escuro';
+      themeBtn.textContent = '🌙';
     }
 
     themeBtn.addEventListener('click', () => {
       body.classList.toggle('light');
-
-      if (body.classList.contains('light')) {
-        themeBtn.textContent = '🌙 Escuro';
-        localStorage.setItem('theme', 'light');  // Persiste preferência
-      } else {
-        themeBtn.textContent = '☀ Claro';
-        localStorage.setItem('theme', 'dark');
-      }
+      const isLight = body.classList.contains('light');
+      themeBtn.textContent = isLight ? '🌙' : '☀';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
     });
 
-    /* -------------------------------------------------------
-       2. MENU HAMBURGER (mobile)
-       Exibe/oculta os links de navegação em telas pequenas.
-    ------------------------------------------------------- */
+    /* 2. MENU MOBILE */
     const hamburger = document.getElementById('hamburger');
-    const navLinks  = document.getElementById('nav-links');
+    const navLinks = document.getElementById('nav-links');
 
     hamburger.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      hamburger.setAttribute('aria-expanded', isOpen); // Acessibilidade
+      const open = navLinks.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
     });
 
-    // Fecha o menu ao clicar em qualquer link (mobile)
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
@@ -1020,94 +955,169 @@
       });
     });
 
-    /* -------------------------------------------------------
-       3. DESTAQUE DO LINK ATIVO NA NAVBAR
-       Observa qual seção está visível usando IntersectionObserver
-       e marca o link correspondente como "active".
-    ------------------------------------------------------- */
-    const sections  = document.querySelectorAll('section[id]');
-    const allLinks  = document.querySelectorAll('.nav-link');
+    /* 3. LINK ATIVO NO SCROLL */
+    const sections = document.querySelectorAll('section[id]');
+    const allLinks = document.querySelectorAll('.nav-link');
 
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          // Remove "active" de todos e aplica no link da seção visível
           allLinks.forEach(l => l.classList.remove('active'));
-          const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
-          if (activeLink) activeLink.classList.add('active');
+          const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
         }
       });
-    }, { threshold: 0.4 });  // 40% da seção visível para considerar ativa
+    }, { threshold: 0.35 });
 
     sections.forEach(sec => observer.observe(sec));
 
-    /* -------------------------------------------------------
-       4. VALIDAÇÃO DO FORMULÁRIO DE CONTATO
-       Verifica campos obrigatórios e formato de e-mail antes
-       de simular o envio.
-    ------------------------------------------------------- */
-    const form     = document.getElementById('contact-form');
-    const overlay  = document.getElementById('modal-overlay');
-    const modalClose = document.getElementById('modal-close');
-
-    // Regex para validar formato de e-mail (usuario@dominio.com)
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    form.addEventListener('submit', function(event) {
-      event.preventDefault();  // Impede envio real (simulação)
-
-      // Captura os valores dos campos
-      const nome     = document.getElementById('nome').value.trim();
-      const email    = document.getElementById('email').value.trim();
-      const mensagem = document.getElementById('mensagem').value.trim();
-
-      // Captura elementos de erro
-      const errNome     = document.getElementById('err-nome');
-      const errEmail    = document.getElementById('err-email');
-      const errMensagem = document.getElementById('err-mensagem');
-
-      // Reseta mensagens de erro anteriores
-      errNome.classList.remove('show');
-      errEmail.classList.remove('show');
-      errMensagem.classList.remove('show');
-
-      let valido = true;  // Flag de validação
-
-      // Validação: nome obrigatório
-      if (!nome) {
-        errNome.classList.add('show');
-        valido = false;
+    /* 4. TRADUÇÃO COMPLETA (PT / EN / 中文) */
+    const i18n = {
+      pt: {
+        nav_about: "Sobre", nav_exp: "Experiência", nav_proj: "Projetos", nav_edu: "Formação", nav_contact: "Contato",
+        hero_status: "Aberto a conexões e projetos",
+        hero_role: "Analista de Sistemas | Back-end, APIs & Engenharia de Dados",
+        hero_sub: "Formado em Engenharia de Software e Pós-graduado em Arquitetura em Nuvem. Atuo na construção, teste e sustentação de APIs, produtos digitais e arquiteturas de dados escaláveis.",
+        btn_contact: "Fale comigo", btn_cv: "📄 Baixar CV (PDF)",
+        info_loc_label: "Localização", info_loc_val: "Curitiba, PR · Remoto Global 🌍",
+        info_role_label: "Atuação Atual", info_role_val: "Analista de Sistemas · Grupo Madero",
+        info_edu_label: "Especialidade", info_edu_val: "Eng. de Software & Cloud",
+        exp_label: "Trajetória Profissional", exp_title: "Experiência",
+        exp1_date: "2026 – Atual", exp1_role: "Analista de Sistemas | Produtos Digitais",
+        exp1_b1: "Testes, validação técnica e ajustes em APIs REST e microsserviços de produtos digitais.",
+        exp1_b2: "Manutenção, auditoria de dados e otimização de consultas em bancos relacionais (PostgreSQL) e não relacionais (MongoDB).",
+        exp1_b3: "Garantia de qualidade, homologação de novas entregas e sustentação de fluxos críticos de negócio (incluindo programas de fidelidade/cashback e integrações).",
+        exp2_date: "2021 – 2026", exp2_role: "Analista de Suporte de TI Pleno / N2", exp2_comp: "Sistemas Corporativos, ERPs & Infraestrutura",
+        exp2_b1: "Sustentação e integração de dados de vendas entre plataformas corporativas (Teknisa → ERP Protheus) com foco em integridade transacional.",
+        exp2_b2: "Validação de dados e monitoramento de transmissão fiscal (NF-e / NFC-e) junto às SEFAZs estaduais.",
+        exp2_b3: "Deploy, administração de servidores físicos/virtuais e gestão de bancos de dados em produção.",
+        proj_label: "Arquitetura & Código", proj_title: "Projetos em Destaque",
+        p1_badge: "Em Desenvolvimento · Stealth",
+        p1_desc: "Plataforma SaaS proprietária voltada para saúde e performance, estruturada com arquitetura em nuvem, banco NoSQL em tempo real, controle de acesso por perfis e recursos de IA generativa. Detalhes mantidos sob sigilo até o registro e lançamento oficial.",
+        p1_link: "🔒 Repositório Privado",
+        p2_desc: "API RESTful desenvolvida em Java com Spring Boot para gerenciamento completo de clientes, produtos e pedidos, com arquitetura em camadas, persistência de dados e coleção de testes automatizados via Postman.",
+        p2_link: "Ver no GitHub →",
+        p3_badge: "Corporativo", p3_title: "Auditoria & Integração de Dados",
+        p3_desc: "Rotinas de validação, conciliação e saneamento de dados entre bancos SQL/NoSQL e APIs corporativas, garantindo rastreabilidade e alta disponibilidade em operações de grande volume.",
+        p3_link: "Solicitar detalhes →",
+        edu_label: "Qualificação Acadêmica", edu_title: "Formação & Idiomas",
+        edu1_tag: "Pós-Graduação", edu1_title: "Arquitetura em Nuvem (Cloud Architecture)",
+        edu1_desc: "Especialização focada em desenho de arquiteturas distribuídas, escalabilidade, segurança e governança em nuvem.",
+        edu2_tag: "Ensino Superior", edu2_title: "Bacharelado em Engenharia de Software",
+        edu2_desc: "Universidade UNINTER · Arquitetura de sistemas, engenharia de requisitos, bancos de dados e desenvolvimento back-end.",
+        edu3_tag: "Certificações · Em andamento", edu3_title: "Google Cloud Certifications",
+        edu3_desc: "Trilha de certificação oficial Google Cloud Platform voltada para infraestrutura, dados e serviços gerenciados.",
+        lang_title: "Idiomas", l_pt: "Português", l_pt_lvl: "Nativo",
+        l_en: "Inglês", l_en_lvl: "Fluência Técnica & Conversação Técnica",
+        l_zh: "Mandarim (中文)", l_zh_lvl: "Em aprendizado",
+        contact_label: "Conexões", contact_title: "Contato",
+        contact_h3: "Vamos construir algo juntos?",
+        contact_p: "Disponível para projetos remotos no Brasil e no exterior, networking técnico e novas oportunidades em Engenharia de Dados, APIs e Cloud."
+      },
+      en: {
+        nav_about: "About", nav_exp: "Experience", nav_proj: "Projects", nav_edu: "Education", nav_contact: "Contact",
+        hero_status: "Open to connections & projects",
+        hero_role: "Systems Analyst | Back-end, APIs & Data Engineering",
+        hero_sub: "Software Engineering graduate with a Postgrad in Cloud Architecture. Focused on building, testing, and maintaining scalable APIs, digital products, and data architectures.",
+        btn_contact: "Get in touch", btn_cv: "📄 Download Resume (PDF)",
+        info_loc_label: "Location", info_loc_val: "Curitiba, Brazil · Remote Worldwide 🌍",
+        info_role_label: "Current Role", info_role_val: "Systems Analyst · Grupo Madero",
+        info_edu_label: "Focus", info_edu_val: "Software Eng. & Cloud",
+        exp_label: "Career Path", exp_title: "Experience",
+        exp1_date: "2026 – Present", exp1_role: "Systems Analyst | Digital Products",
+        exp1_b1: "Technical testing, validation, and tuning of REST APIs and digital product microservices.",
+        exp1_b2: "Database maintenance, data auditing, and query optimization across PostgreSQL and MongoDB.",
+        exp1_b3: "Quality assurance, release validation, and support for mission-critical business flows (loyalty/cashback systems & integrations).",
+        exp2_date: "2021 – 2026", exp2_role: "Mid-Level IT Support Analyst / L2", exp2_comp: "Enterprise Systems, ERPs & Infrastructure",
+        exp2_b1: "Sales data integration and support between enterprise platforms (Teknisa → Protheus ERP) ensuring transactional integrity.",
+        exp2_b2: "Data validation and monitoring for electronic tax invoice transmission (SEFAZ) across Brazil.",
+        exp2_b3: "Production server deployment (Linux/Windows), virtualization, and database administration.",
+        proj_label: "Architecture & Code", proj_title: "Featured Projects",
+        p1_badge: "In Development · Stealth",
+        p1_desc: "Proprietary SaaS platform for health and performance, built on cloud architecture, real-time NoSQL, role-based access control, and generative AI. Details kept confidential until official registration and launch.",
+        p1_link: "🔒 Private Repository",
+        p2_desc: "RESTful API built with Java and Spring Boot for full customer, product, and order management, featuring layered architecture, database persistence, and Postman test suites.",
+        p2_link: "View on GitHub →",
+        p3_badge: "Enterprise", p3_title: "Data Auditing & Integration",
+        p3_desc: "Validation, reconciliation, and data cleansing pipelines across SQL/NoSQL databases and corporate APIs, ensuring traceability and high availability.",
+        p3_link: "Request details →",
+        edu_label: "Academic Background", edu_title: "Education & Languages",
+        edu1_tag: "Postgraduate Degree", edu1_title: "Cloud Architecture",
+        edu1_desc: "Specialization in distributed systems design, cloud scalability, security, and governance.",
+        edu2_tag: "Bachelor's Degree", edu2_title: "B.Sc. in Software Engineering",
+        edu2_desc: "UNINTER University · Systems architecture, requirements engineering, databases, and back-end development.",
+        edu3_tag: "Certifications · In Progress", edu3_title: "Google Cloud Certifications",
+        edu3_desc: "Official Google Cloud Platform certification track focused on cloud infrastructure, data, and managed services.",
+        lang_title: "Languages", l_pt: "Portuguese", l_pt_lvl: "Native",
+        l_en: "English", l_en_lvl: "Technical Fluency & Technical Conversation",
+        l_zh: "Mandarin (中文)", l_zh_lvl: "Learning",
+        contact_label: "Connect", contact_title: "Contact",
+        contact_h3: "Let's build something together?",
+        contact_p: "Available for remote projects worldwide, technical networking, and new opportunities in Data Engineering, APIs, and Cloud."
+      },
+      zh: {
+        nav_about: "关于我", nav_exp: "工作经历", nav_proj: "精选项目", nav_edu: "教育背景", nav_contact: "联系方式",
+        hero_status: "开放合作与技术交流",
+        hero_role: "系统分析师 | 后端开发、API 与数据工程",
+        hero_sub: "软件工程学士，云计算架构研究生。专注于构建、测试与维护高扩展性的 API、数字产品及数据架构。",
+        btn_contact: "联系我", btn_cv: "📄 下载简历 (PDF)",
+        info_loc_label: "所在地", info_loc_val: "巴西库里蒂巴 · 支持全球远程 🌍",
+        info_role_label: "现任职位", info_role_val: "系统分析师 · Grupo Madero",
+        info_edu_label: "专业方向", info_edu_val: "软件工程与云计算",
+        exp_label: "职业历程", exp_title: "工作经历",
+        exp1_date: "2026 – 至今", exp1_role: "系统分析师 | 数字产品",
+        exp1_b1: "负责数字产品 REST API 及微服务的技术测试、验证与调优。",
+        exp1_b2: "负责 PostgreSQL 与 MongoDB 数据库的维护、数据审计及查询性能优化。",
+        exp1_b3: "保障核心业务流程（会员积分/返现系统及接口集成）的交付质量与稳定运行。",
+        exp2_date: "2021 – 2026", exp2_role: "中级 IT 支持分析师 (N2)", exp2_comp: "企业系统、ERP 与基础设施",
+        exp2_b1: "负责企业平台（Teknisa → Protheus ERP）间的销售数据集成与事务完整性保障。",
+        exp2_b2: "负责巴西全国电子税务发票（SEFAZ）数据传输的验证与监控。",
+        exp2_b3: "负责生产环境物理/虚拟服务器部署及数据库运维管理。",
+        proj_label: "架构与代码", proj_title: "精选项目",
+        p1_badge: "开发中 · 保密阶段",
+        p1_desc: "自主研发的健康与运动表现 SaaS 平台，采用云原生架构、实时 NoSQL 数据库、基于角色的访问控制及生成式 AI。在正式注册和发布前，具体细节暂予保密。",
+        p1_link: "🔒 私有代码库",
+        p2_desc: "基于 Java 与 Spring Boot 开发的 RESTful API，实现客户、产品与订单的完整管理，采用分层架构并配备 Postman 自动化测试集。",
+        p2_link: "在 GitHub 查看 →",
+        p3_badge: "企业级", p3_title: "数据审计与系统集成",
+        p3_desc: "面向 SQL/NoSQL 数据库与企业 API 的数据校验、对账与清洗流程，确保高并发业务下的可追溯性与高可用性。",
+        p3_link: "咨询详情 →",
+        edu_label: "学术背景", edu_title: "教育与语言",
+        edu1_tag: "研究生学位", edu1_title: "云计算架构 (Cloud Architecture)",
+        edu1_desc: "专注于分布式系统设计、云端扩展性、安全架构与云治理。",
+        edu2_tag: "本科学位", edu2_title: "软件工程学士",
+        edu2_desc: "UNINTER 大学 · 系统架构、需求工程、数据库与后端开发。",
+        edu3_tag: "专业认证 · 进行中", edu3_title: "Google Cloud 官方认证",
+        edu3_desc: "正在备考 Google Cloud Platform 官方认证，聚焦云基础设施、数据工程与托管服务。",
+        lang_title: "语言能力", l_pt: "葡萄牙语", l_pt_lvl: "母语",
+        l_en: "英语", l_en_lvl: "技术流利与技术对话",
+        l_zh: "中文 (普通话)", l_zh_lvl: "学习中",
+        contact_label: "建立联系", contact_title: "联系方式",
+        contact_h3: "期待与您交流合作",
+        contact_p: "支持全球远程项目合作、技术交流，欢迎探讨数据工程、API 开发与云架构相关机会。"
       }
+    };
 
-      // Validação: e-mail obrigatório e formato válido
-      if (!email || !emailRegex.test(email)) {
-        errEmail.classList.add('show');
-        valido = false;
-      }
+    function setLanguage(lang) {
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : (lang === 'en' ? 'en' : 'zh-CN');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang] && i18n[lang][key]) {
+          el.textContent = i18n[lang][key];
+        }
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      localStorage.setItem('portfolio_lang', lang);
+    }
 
-      // Validação: mensagem obrigatória
-      if (!mensagem) {
-        errMensagem.classList.add('show');
-        valido = false;
-      }
-
-      // Se tudo válido: limpa o formulário e exibe o modal de confirmação
-      if (valido) {
-        form.reset();             // Limpa todos os campos
-        overlay.classList.add('show');  // Exibe modal de sucesso
-      }
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
     });
 
-    // Fecha o modal ao clicar no botão "Fechar"
-    modalClose.addEventListener('click', () => {
-      overlay.classList.remove('show');
-    });
-
-    // Fecha o modal ao clicar fora da caixa (no overlay)
-    overlay.addEventListener('click', function(e) {
-      if (e.target === overlay) overlay.classList.remove('show');
-    });
+    const savedLang = localStorage.getItem('portfolio_lang') || 'pt';
+    setLanguage(savedLang);
   </script>
-
 </body>
 </html>
